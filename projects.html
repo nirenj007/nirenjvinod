@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore engineered projects, software tools, and technical solutions developed by Nirenj Vinod N.">
+  <title>Projects Portfolio | Nirenj Vinod N</title>
+  <style>
+    /* Reset and Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333333;
+      background-color: #f9f9f9;
+    }
+    
+    /* Accessibility Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 0;
+      background: #0056b3;
+      color: white;
+      padding: 10px;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      top: 0;
+      outline: 2px solid #ffcc00;
+    }
+
+    /* Sticky Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: #1a252f;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+    .logo {
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+    .nav-links li {
+      margin-left: 20px;
+    }
+    .nav-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    .nav-links a:hover, .nav-links a:focus {
+      color: #ffffff;
+      background-color: #34495e;
+      outline: 2px solid #ffcc00;
+    }
+    .nav-links a.active {
+      background-color: #0056b3;
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .page-title {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2rem;
+      color: #2c3e50;
+    }
+    .page-subtitle {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #666666;
+    }
+
+    /* Projects Flexbox Grid Wrap Layout */
+    .projects-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    
+    /* Project Cards Styles */
+    .project-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      width: 360px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-content h3 {
+      font-size: 1.3rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    .card-content p {
+      font-size: 0.95rem;
+      color: #555555;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+    
+    /* Tech Stack Inline Badges */
+    .tech-stack {
+      margin-bottom: 20px;
+    }
+    .tech-badge {
+      display: inline-block;
+      background-color: #f0f0f0;
+      color: #333333;
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      margin: 2px;
+      border-radius: 4px;
+      border: 1px solid #dddddd;
+    }
+
+    /* Action Link Button */
+    .cta-btn {
+      display: block;
+      text-align: center;
+      background-color: #0056b3;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .cta-btn:hover, .cta-btn:focus {
+      background-color: #004494;
+      outline: 2px solid #ffcc00;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #2c3e50;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      z-index: 99;
+    }
+    .back-to-top:hover, .back-to-top:focus {
+      background-color: #34495e;
+      outline: 2px solid #ffcc00;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1a252f;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    .footer-links {
+      margin-top: 10px;
+    }
+    .footer-links a {
+      color: #3498db;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    .footer-links a:hover, .footer-links a:focus {
+      color: #ffffff;
+      outline: 1px solid #ffcc00;
+    }
+
+    /* Responsive Design Media Query */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .nav-links {
+        padding-left: 0;
+      }
+      .nav-links li {
+        margin: 0 10px;
+      }
+      .project-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav>
+      <div class="logo">Nirenj Vinod N</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h1 class="page-title">Technical Projects</h1>
+    <p class="page-subtitle">A review of my academic engineering assignments and software designs.</p>
+
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card">
+        <img src="https://picsum.photos" alt="Detailed personal web platform view layout on screens">
+        <div class="card-content">
+          <h3>Portfolio</h3>
+          <p>A personal portfolio site engineered using structural HTML tags and clean layout standards to demonstrate front-end capabilities.</p>
+          <div class="tech-stack">
+            <span class="tech-badge">HTML</span>
+            <span class="tech-badge">CSS</span>
+            <span class="tech-badge">Accessibility</span>
+          </div>
+          <a href="#" class="cta-btn">View case study</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <img src="https://picsum.photos" alt="Technical notebook displaying system layout calculations">
+        <div class="card-content">
+          <h3>Blog</h3>
+          <p>An engineering writing layout focusing on summarizing computational formulas, power systems design patterns, and electrical safety standards.</p>
+          <div class="tech-stack">
+            <span class="tech-badge">HTML/CSS</span>
+            <span class="tech-badge">SolidWorks</span>
+            <span class="tech-badge">Technical Writing</span>
+          </div>
+          <a href="#" class="cta-btn">View case study</a>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card">
+        <img src="https://picsum.photos" alt="Office desk setup showing a systematic layout chart">
+        <div class="card-content">
+          <h3>Time Table</h3>
+          <p>A specialized schedule scheduling grid system to optimize project tracking and academic engineering lectures throughout semesters.</p>
+          <div class="tech-stack">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">Flexbox Layout</span>
+          </div>
+          <a href="#" class="cta-btn">View case study</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <a href="#" class="back-to-top">↑ Top</a>
+
+  <footer>
+    <p>&copy; 2026 Nirenj Vinod N. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a> | 
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
